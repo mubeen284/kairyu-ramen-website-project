@@ -198,6 +198,15 @@ body {
 .plate img { width: 48px; height: 48px; object-fit: contain; }
 .topping.selected .plate { border-color: #22c55e; }
 
+.topping.maxed {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.topping.maxed .plate {
+  border-color: #9ca3af;
+}
+
 .cream-table {
   width: 360px;
   height: 360px;

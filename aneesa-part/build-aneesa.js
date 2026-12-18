@@ -1,6 +1,7 @@
 const BASE_PRICE = 12;
+const MAX_TOPPINGS = 3;
 
-const BROTH_CONFIG = {
+const BROTHS = {
   shio:     { label: 'SHIO 塩',       color: '#f5efe0' },
   midori:   { label: 'MIDORI 緑',     color: '#b5c98a' },
   tonkotsu: { label: 'TONKOTSU 豚骨', color: '#ebe3d0' },
@@ -9,7 +10,7 @@ const BROTH_CONFIG = {
   kuro:     { label: 'KURO 黒',       color: '#3b2c25' }
 };
 
-const TOPPING_MENU = {
+const TOPPINGS = {
   chashu:   { name: 'CHASHU',   jp: 'チャーシュー', price: 4 },
   egg:      { name: 'AJITAMA',  jp: '味玉',       price: 2 },
   naruto:   { name: 'NARUTO',   jp: 'なると',     price: 2 },
@@ -18,125 +19,41 @@ const TOPPING_MENU = {
   corn:     { name: 'CORN',     jp: 'コーン',     price: 1 }
 };
 
-// 1. GLOBAL STATE OBJECT (For Mubashra's 'Customize Bowl' menu buttons)
-window.bowlState = {
-  broth: 'shio',
-  toppings: []
+// Evenly spaced ring around the bowl
+const POSITIONS = {
+  chashu:   { top: 18, left: 26 },
+  egg:      { top: 18, left: 51 },
+  mushroom: { top: 36, left: 17 },
+  scallion: { top: 37, left: 38 },
+  naruto:   { top: 51, left: 25 },
+  corn:     { top: 51, left: 51 }
 };
 
-// 2. CENTRAL RENDER FUNCTION (Updates bowl, board plates, & receipt)
-window.renderBowlAndReceipt = function () {
-  const brothKey = (window.bowlState.broth || 'shio').toLowerCase();
-  const brothData = BROTH_CONFIG[brothKey] || BROTH_CONFIG.shio;
-
-  // Update broth color in bowl & active button
-  const brothEl = document.getElementById('broth');
-  if (brothEl) brothEl.style.backgroundColor = brothData.color;
-
-  document.querySelectorAll('.broth-bar button').forEach(btn => {
-    const btnKey = btn.textContent.trim().toLowerCase();
-    btn.classList.toggle('active', btnKey === brothKey);
-  });
-
-  // Update receipt broth name
-  const receiptBrothEl = document.getElementById('receipt-broth');
-  if (receiptBrothEl) receiptBrothEl.textContent = brothData.label;
-
-  // Render all toppings inside the bowl from bowlState.toppings
-  const bowl = document.querySelector('.bowl-wrapper');
-  if (bowl) {
-    bowl.querySelectorAll('.topping-clone').forEach(el => el.remove());
-
-    const counts = {};
-    window.bowlState.toppings.forEach((id, index) => {
-      const template = document.getElementById(id);
-      if (!template) return;
-
-      const countSoFar = counts[id] || 0;
-      counts[id] = countSoFar + 1;
-
-      const clone = template.cloneNode(true);
-      clone.removeAttribute('id');
-      clone.dataset.type = id;
-      clone.classList.add('topping-clone');
-      clone.style.display = 'block';
-      clone.style.pointerEvents = 'auto';
-      clone.style.cursor = 'pointer';
-      clone.title = 'Click to remove';
-
-      const baseTop = parseFloat(template.style.top) || 35;
-      const baseLeft = parseFloat(template.style.left) || 35;
-      const shift = countSoFar * 4;
-
-      clone.style.top = `${baseTop + shift}%`;
-      clone.style.left = `${baseLeft + shift}%`;
-
-      // Click a topping inside the bowl to remove it
-      clone.onclick = () => {
-        window.bowlState.toppings.splice(index, 1);
-        window.renderBowlAndReceipt();
-      };
-
-      bowl.appendChild(clone);
-    });
-  }
-
-  // Highlight selected plates on left & right wooden boards
-  document.querySelectorAll('.topping').forEach(card => {
-    const id = card.dataset.id;
-    card.classList.toggle('selected', window.bowlState.toppings.includes(id));
-  });
-
-  // Update live receipt list & total price
-  const list = document.getElementById('receipt-items');
-  const totalEl = document.getElementById('receipt-total');
-  if (list && totalEl) {
-    list.innerHTML = '';
-    let total = BASE_PRICE;
-
-    Object.keys(TOPPING_MENU).forEach(id => {
-      const count = window.bowlState.toppings.filter(t => t === id).length;
-      if (count > 0) {
-        const item = TOPPING_MENU[id];
-        const itemTotal = item.price * count;
-        total += itemTotal;
-
-        const qtyText = count > 1 ? ` ×${count}` : '';
-        const li = document.createElement('li');
-        li.innerHTML = `
-          <span>${item.name} <small>${item.jp}${qtyText}</small></span>
-          <span class="dots"></span>
-          <span>+$${itemTotal}</span>
-        `;
-        list.appendChild(li);
-      }
-    });
-
-    totalEl.textContent = `$${total}`;
-  }
-};
+window.bowlState = { broth: 'shio', toppings: [] };
 
 function setBroth(color, btn) {
-  const key = btn.textContent.trim().toLowerCase();
-  window.bowlState.broth = BROTH_CONFIG[key] ? key : 'shio';
-  window.renderBowlAndReceipt();
+  window.bowlState.broth = btn.textContent.trim().toLowerCase();
+  updatePage();
 }
 
 function toggle(id) {
-  if (!TOPPING_MENU[id]) return;
+  const count = window.bowlState.toppings.filter(t => t === id).length;
+  if (count >= MAX_TOPPINGS) {
+    alert(`Max ${MAX_TOPPINGS} ${TOPPINGS[id].name}!`);
+    return;
+  }
   window.bowlState.toppings.push(id);
-  window.renderBowlAndReceipt();
+  updatePage();
 }
 
 function undoTopping() {
-  if (window.bowlState.toppings.length === 0) return;
   window.bowlState.toppings.pop();
-  window.renderBowlAndReceipt();
+  updatePage();
 }
 
 function resetBowl() {
   window.bowlState.toppings = [];
-  window.renderBowlAndReceipt();
+  updatePage();
 }
 
 function submitBowlOrder() {
@@ -148,36 +65,61 @@ function submitBowlOrder() {
   window.location.href = 'index.html#visit';
 }
 
-window.addEventListener('DOMContentLoaded', () => {
-  const params = new URLSearchParams(window.location.search);
-  const brothParam = params.get('broth');
-  const toppingsParam = params.get('toppings');
-  const savedPreset = localStorage.getItem('kairyuPresetBowl');
+function updatePage() {
+  const broth = BROTHS[window.bowlState.broth] || BROTHS.shio;
 
-  if (brothParam || toppingsParam) {
-    if (brothParam && BROTH_CONFIG[brothParam.toLowerCase()]) {
-      window.bowlState.broth = brothParam.toLowerCase();
-    }
-    if (toppingsParam) {
-      window.bowlState.toppings = toppingsParam
-        .split(',')
-        .map(t => t.trim().toLowerCase())
-        .filter(t => TOPPING_MENU[t]);
-    }
-  } else if (savedPreset) {
-    try {
-      const parsed = JSON.parse(savedPreset);
-      if (parsed.broth && BROTH_CONFIG[parsed.broth.toLowerCase()]) {
-        window.bowlState.broth = parsed.broth.toLowerCase();
-      }
-      if (Array.isArray(parsed.toppings)) {
-        window.bowlState.toppings = parsed.toppings.filter(t => TOPPING_MENU[t]);
-      }
-      localStorage.removeItem('kairyuPresetBowl');
-    } catch (e) {
-      console.error('Invalid preset bowl data', e);
+  // Broth & active button
+  document.getElementById('broth').style.backgroundColor = broth.color;
+  document.getElementById('receipt-broth').textContent = broth.label;
+  document.querySelectorAll('.broth-bar button').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.trim().toLowerCase() === window.bowlState.broth);
+  });
+
+  // Toppings in bowl
+  const bowl = document.querySelector('.bowl-wrapper');
+  bowl.querySelectorAll('.topping-clone').forEach(el => el.remove());
+
+  const seen = {};
+  window.bowlState.toppings.forEach((id, index) => {
+    const copy = seen[id] || 0;
+    seen[id] = copy + 1;
+
+    const img = document.getElementById(id).cloneNode(true);
+    img.removeAttribute('id');
+    img.classList.add('topping-clone');
+    img.style.display = 'block';
+    img.style.pointerEvents = 'auto';
+    img.style.cursor = 'pointer';
+    img.style.top = (POSITIONS[id].top + copy * 2.5) + '%';
+    img.style.left = (POSITIONS[id].left + copy * 2.5) + '%';
+    img.onclick = () => {
+      window.bowlState.toppings.splice(index, 1);
+      updatePage();
+    };
+    bowl.appendChild(img);
+  });
+
+  // Highlight wood board plates
+  document.querySelectorAll('.topping').forEach(card => {
+    card.classList.toggle('selected', window.bowlState.toppings.includes(card.dataset.id));
+  });
+
+  // Receipt & total
+  const list = document.getElementById('receipt-items');
+  list.innerHTML = '';
+  let total = BASE_PRICE;
+
+  for (const id in TOPPINGS) {
+    const qty = window.bowlState.toppings.filter(t => t === id).length;
+    if (qty > 0) {
+      const item = TOPPINGS[id];
+      const cost = item.price * qty;
+      total += cost;
+      list.innerHTML += `<li><span>${item.name} <small>${item.jp}${qty > 1 ? ` ×${qty}` : ''}</small></span><span class="dots"></span><span>+$${cost}</span></li>`;
     }
   }
+  document.getElementById('receipt-total').textContent = `$${total}`;
+}
 
-  window.renderBowlAndReceipt();
-});
+window.renderBowlAndReceipt = updatePage;
+window.addEventListener('DOMContentLoaded', updatePage);
