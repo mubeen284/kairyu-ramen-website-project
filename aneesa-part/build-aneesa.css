@@ -1,0 +1,425 @@
+/* Highlight active BUILD tab cleanly without double border */
+.active-tab {
+  background: #FAF7F0 !important;
+  color: #0e3f7d !important;
+  box-shadow: inset 0 -4px 0 #0e3f7d;
+}
+
+/* Dark Blue Pond Background */
+body {
+  background: radial-gradient(circle, #124e96 0%, #07264d 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Pond Backdrop Images (Rocks & Maple Leaf) */
+.pond-decor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rock-top {
+  top: -40px;
+  left: -40px;
+  width: 280px;
+  filter: drop-shadow(0 12px 20px rgba(3, 15, 34, 0.55));
+}
+
+.rock-bottom {
+  bottom: -40px;
+  right: -40px;
+  width: 260px;
+  transform: rotate(140deg);
+  filter: drop-shadow(0 12px 20px rgba(3, 15, 34, 0.55));
+}
+
+.maple-leaf {
+  bottom: 10%;
+  right: 24%;
+  width: 110px;
+  transform: rotate(-18deg);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
+  animation: floatLeaf 5s ease-in-out infinite alternate;
+}
+
+@keyframes floatLeaf {
+  from { transform: translate(0, 0) rotate(-18deg); }
+  to   { transform: translate(8px, -6px) rotate(-12deg); }
+}
+
+.builder-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+}
+
+/* Swimming Koi + Ripples */
+.fish-box {
+  position: fixed;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.fish-box img { width: 100%; z-index: 2; }
+
+.ripple {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+  from { transform: scale(0.6); opacity: 0.7; }
+  to { transform: scale(1.4); opacity: 0; }
+}
+
+.fish-1 { top: 22%; animation: swimLeft 18s linear infinite; }
+.fish-1 img {
+  transform-origin: 25% 50%;
+  animation: wiggleLeft 0.7s ease-in-out infinite alternate;
+}
+
+.fish-2 { top: 78%; width: 85px; animation: swimRight 22s linear infinite; }
+.fish-2 img {
+  transform-origin: 25% 50%;
+  animation: wiggleRight 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes wiggleLeft {
+  from { transform: rotate(38deg); }
+  to   { transform: rotate(52deg); }
+}
+
+@keyframes wiggleRight {
+  from { transform: rotate(-142deg); }
+  to   { transform: rotate(-128deg); }
+}
+
+@keyframes swimLeft { from { left: 105%; } to { left: -120px; } }
+@keyframes swimRight { from { left: -120px; } to { left: 105%; } }
+
+/* Main "Build your bowl" Heading */
+.build-heading {
+  color: #f5efe0;
+  font-family: 'Arial Black', Impact, sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1;
+  margin: 4px 0 8px;
+  text-align: center;
+  text-shadow: 0 3px 0 rgba(7, 38, 77, 0.7);
+  z-index: 1;
+}
+
+/* Broth Selector */
+.broth-bar {
+  display: flex;
+  background: #0e3f7d;
+  border: 2px solid #6ba3e8;
+  border-radius: 6px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.broth-bar button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: white;
+  border: none;
+  border-right: 1px solid #6ba3e8;
+  padding: 8px 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.broth-bar button.active { background: #fdf8ee; color: #0e3f7d; }
+.dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #333; }
+
+/* Boards & Table */
+.game-row {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  z-index: 1;
+}
+
+.wood-board {
+  background: #6b2d1a;
+  border: 3px solid #3d160b;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.topping {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fcebd5;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.topping small { color: #e6c28b; font-size: 10px; font-weight: normal; }
+
+.plate {
+  width: 62px;
+  height: 62px;
+  background: white;
+  border: 4px solid #1e40af;
+  box-shadow: inset 0 0 0 2px #93c5fd;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.plate img { width: 48px; height: 48px; object-fit: contain; }
+.topping.selected .plate { border-color: #22c55e; }
+
+.cream-table {
+  width: 360px;
+  height: 360px;
+  background: repeating-conic-gradient(#f9f3e6 0deg 15deg, #f2c6c6 15deg 30deg);
+  border: 3px solid #3d160b;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hint {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  color: #1e40af;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Bowl & Toppings */
+.bowl-wrapper { width: 275px; height: 275px; position: relative; display: flex; align-items: center; justify-content: center; }
+.noodles-bowl { width: 100%; height: 100%; object-fit: contain; z-index: 1; }
+
+.broth-tint {
+  position: absolute;
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  background: #f5efe0;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.in-bowl {
+  display: none;
+  position: absolute;
+  width: 26%;
+  height: 26%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Chopsticks */
+.chopsticks { position: absolute; bottom: 32px; right: 14px; width: 100px; height: 24px; transform: rotate(-38deg); }
+.rest { position: absolute; top: 2px; right: 18px; width: 12px; height: 20px; background: #fdf8ee; border: 1.5px solid #1e40af; border-radius: 3px; }
+.stick { position: absolute; width: 100px; height: 4px; background: #4a1c0e; border-radius: 2px; }
+.s1 { top: 6px; }
+.s2 { top: 14px; }
+
+/* Animated Steam Over Noodles */
+.steam {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 120px;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.steam span {
+  width: 26px;
+  height: 85px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(210, 220, 235, 0.4) 50%, transparent 75%);
+  border-radius: 50%;
+  filter: blur(5px);
+  opacity: 0;
+  animation: noodleSteam 3s ease-in-out infinite;
+}
+
+.steam span:nth-child(2) { animation-delay: 1s; }
+.steam span:nth-child(3) { animation-delay: 2s; }
+
+@keyframes noodleSteam {
+  0%   { transform: translateY(25px) scaleX(0.8); opacity: 0; }
+  40%  { opacity: 0.9; }
+  100% { transform: translateY(-50px) scaleX(1.5); opacity: 0; }
+}
+
+/* Paper Receipt Ticket */
+.receipt-ticket {
+  width: 440px;
+  max-width: 92vw;
+  background: #f5efe2;
+  color: #1f2937;
+  font-family: 'Courier New', Courier, monospace;
+  padding: 18px 22px 24px;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  border-top: 2px solid #d6cbb8;
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% calc(100% - 8px),
+    97.5% 100%, 95% calc(100% - 8px), 92.5% 100%, 90% calc(100% - 8px),
+    87.5% 100%, 85% calc(100% - 8px), 82.5% 100%, 80% calc(100% - 8px),
+    77.5% 100%, 75% calc(100% - 8px), 72.5% 100%, 70% calc(100% - 8px),
+    67.5% 100%, 65% calc(100% - 8px), 62.5% 100%, 60% calc(100% - 8px),
+    57.5% 100%, 55% calc(100% - 8px), 52.5% 100%, 50% calc(100% - 8px),
+    47.5% 100%, 45% calc(100% - 8px), 42.5% 100%, 40% calc(100% - 8px),
+    37.5% 100%, 35% calc(100% - 8px), 32.5% 100%, 30% calc(100% - 8px),
+    27.5% 100%, 25% calc(100% - 8px), 22.5% 100%, 20% calc(100% - 8px),
+    17.5% 100%, 15% calc(100% - 8px), 12.5% 100%, 10% calc(100% - 8px),
+    7.5% 100%, 5% calc(100% - 8px), 2.5% 100%, 0% calc(100% - 8px)
+  );
+}
+
+.receipt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #4b5563;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #9ca3af;
+}
+
+.receipt-stamp {
+  border: 1.5px solid #dc2626;
+  color: #dc2626;
+  font-size: 11px;
+  padding: 2px 5px;
+  opacity: 0.7;
+  transform: rotate(-4deg);
+}
+
+.receipt-base,
+.receipt-items li {
+  display: flex;
+  align-items: baseline;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 8px 0;
+}
+
+.receipt-base {
+  border-bottom: 1px solid #9ca3af;
+}
+
+.receipt-items {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+  min-height: 24px;
+}
+
+.receipt-items li {
+  padding: 4px 0;
+  font-weight: normal;
+}
+
+.receipt-items li small {
+  color: #6b7280;
+  margin-left: 6px;
+}
+
+.dots {
+  flex: 1;
+  border-bottom: 1.5px dotted #6b7280;
+  margin: 0 8px;
+}
+
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #9ca3af;
+  padding-top: 10px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.total-amount {
+  color: #c83228;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.receipt-actions {
+  display: flex;
+  margin-top: 12px;
+  border: 1.5px solid #b91c1c;
+}
+
+.receipt-reset {
+  background: #f5efe2 !important;
+  color: #374151 !important;
+  border: none !important;
+  border-right: 1.5px solid #b91c1c !important;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.receipt-reset:hover {
+  background: #e7decb !important;
+}
+
+.receipt-order {
+  flex: 1;
+  background: #c83228 !important;
+  color: #fdf8ee !important;
+  border: none !important;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.receipt-order:hover {
+  background: #a6241b !important;
+}
