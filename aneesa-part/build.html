@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Build Ramen — KAIRYU</title>
+  <link rel="stylesheet" href="styles-mubeen.css">
+  <link rel="stylesheet" href="build-aneesa.css">
+</head>
+<body>
+
+  <!-- TOP HEADER (Exact copy from index.html) -->
+  <header class="kairyu-header">
+    <div class="header-top">
+      <div class="logo-box">
+        <img src="images/logo.png" alt="KAIRYU Logo">
+      </div>
+      <div class="title-box">
+        <span class="brand-en">KAIRYU</span>
+        <span class="brand-jp">海龍ラーメン</span>
+      </div>
+      <div class="hours-box">
+        <strong>OPEN DAILY</strong>
+        <span>12:00 — 23:00</span>
+        <small>BROOKLYN · #404NYC</small>
+      </div>
+    </div>
+
+    <nav class="header-nav">
+      <a href="index.html#menu">MENU<small>お品書き</small></a>
+      <a href="build.html" class="active-tab">BUILD<small>一杯</small></a>
+      <a href="index.html#story">STORY<small>物語</small></a>
+      <a href="index.html#visit">VISIT<small>来店</small></a>
+      <button class="reserve-btn" onclick="location.href='index.html'">
+        RESERVE<small>予約</small>
+      </button>
+    </nav>
+  </header>
+
+  <!-- MAIN RAMEN BUILDER -->
+  <main class="builder-area">
+
+    <!-- Pond Backdrop Images -->
+    <img src="images/backdrop-rock.png" alt="" class="pond-decor rock-top">
+    <img src="images/backdrop-rock.png" alt="" class="pond-decor rock-bottom">
+    <img src="images/backdrop-leaf.png" alt="" class="pond-decor maple-leaf">
+
+    <!-- Swimming Koi Fish -->
+    <div class="fish-box fish-1">
+      <div class="ripple"></div>
+      <img src="images/koi.png" alt="Koi">
+    </div>
+    <div class="fish-box fish-2">
+      <div class="ripple"></div>
+      <img src="images/koi.png" alt="Koi">
+    </div>
+
+    <!-- Page Heading -->
+    <h1 class="build-heading">Build your bowl</h1>
+
+    <!-- Broth Buttons -->
+    <div class="broth-bar">
+      <button class="active" onclick="setBroth('#f5efe0', this)"><span class="dot" style="background:#f5efe0"></span>Shio</button>
+      <button onclick="setBroth('#b5c98a', this)"><span class="dot" style="background:#b5c98a"></span>Midori</button>
+      <button onclick="setBroth('#ebe3d0', this)"><span class="dot" style="background:#ebe3d0"></span>Tonkotsu</button>
+      <button onclick="setBroth('#d99b52', this)"><span class="dot" style="background:#d99b52"></span>Miso</button>
+      <button onclick="setBroth('#8c4a27', this)"><span class="dot" style="background:#8c4a27"></span>Shoyu</button>
+      <button onclick="setBroth('#3b2c25', this)"><span class="dot" style="background:#3b2c25"></span>Kuro</button>
+    </div>
+
+    <!-- Boards & Bowl -->
+    <div class="game-row">
+
+      <!-- Left Board -->
+      <div class="wood-board">
+        <div class="topping" data-id="chashu" onclick="toggle('chashu', this)">
+          <div class="plate"><img src="images/topping-cashu.png" alt="Chashu"></div>
+          <span>CHASHU</span>
+          <small>チャーシュー · +$4</small>
+        </div>
+        <div class="topping" data-id="egg" onclick="toggle('egg', this)">
+          <div class="plate"><img src="images/topping-egg.png" alt="Egg"></div>
+          <span>EGG</span>
+          <small>味付玉子 · +$2</small>
+        </div>
+        <div class="topping" data-id="naruto" onclick="toggle('naruto', this)">
+          <div class="plate"><img src="images/topping-naruto.png" alt="Naruto"></div>
+          <span>NARUTO</span>
+          <small>なると · +$2</small>
+        </div>
+      </div>
+
+      <!-- Center Table -->
+      <div class="cream-table">
+        <p class="hint">tap on these toppings →</p>
+
+        <div class="bowl-wrapper">
+          <div class="broth-tint" id="broth"></div>
+          <div class="steam">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <img src="images/noodles.png" alt="Bowl" class="noodles-bowl">
+
+          <!-- Hidden Toppings -->
+          <img src="images/topping-cashu.png" id="chashu" class="in-bowl" style="top:19%; left:22%;">
+          <img src="images/topping-egg.png" id="egg" class="in-bowl" style="top:19%; left:52%;">
+          <img src="images/topping-naruto.png" id="naruto" class="in-bowl" style="top:54%; left:22%;">
+          <img src="images/topping-scallion.png" id="scallion" class="in-bowl" style="top:37%; left:38%;">
+          <img src="images/topping-mushroom.png" id="mushroom" class="in-bowl" style="top:36%; left:16%;">
+          <img src="images/topping-corn.png" id="corn" class="in-bowl" style="top:54%; left:52%;">
+        </div>
+
+        <!-- Chopsticks -->
+        <div class="chopsticks">
+          <div class="rest"></div>
+          <div class="stick s1"></div>
+          <div class="stick s2"></div>
+        </div>
+      </div>
+
+      <!-- Right Board -->
+      <div class="wood-board">
+        <div class="topping" data-id="scallion" onclick="toggle('scallion', this)">
+          <div class="plate"><img src="images/topping-scallion.png" alt="Scallion"></div>
+          <span>SCALLION</span>
+          <small>ねぎ · +$1</small>
+        </div>
+        <div class="topping" data-id="mushroom" onclick="toggle('mushroom', this)">
+          <div class="plate"><img src="images/topping-mushroom.png" alt="Mushroom"></div>
+          <span>MUSHROOM</span>
+          <small>きくらげ · +$2</small>
+        </div>
+        <div class="topping" data-id="corn" onclick="toggle('corn', this)">
+          <div class="plate"><img src="images/topping-corn.png" alt="Corn"></div>
+          <span>CORN</span>
+          <small>コーン · +$1</small>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- LIVE PAPER RECEIPT TICKET -->
+    <section class="receipt-ticket" id="order-receipt">
+      <div class="receipt-top">
+        <span>ORDER Nº <strong id="order-num">6318</strong></span>
+        <span class="receipt-stamp">海龍</span>
+      </div>
+
+      <div class="receipt-base">
+        <span>BASE · <strong id="receipt-broth">SHIO 塩</strong> · NOODLES</span>
+        <span class="dots"></span>
+        <span>$12</span>
+      </div>
+
+      <ul class="receipt-items" id="receipt-items"></ul>
+
+      <div class="receipt-total">
+        <span>TOTAL</span>
+        <span class="total-amount" id="receipt-total">$12</span>
+      </div>
+
+      <div class="receipt-actions">
+        <button type="button" class="receipt-reset" onclick="resetBowl()">RESET</button>
+        <button type="button" class="receipt-reset" onclick="undoTopping()">UNDO</button>
+        <button type="button" class="receipt-order" onclick="submitBowlOrder()">ORDER THIS BOWL →</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="build-aneesa.js"></script>
+</body>
+</html>
