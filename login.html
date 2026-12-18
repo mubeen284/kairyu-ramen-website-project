@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAIRYU Ramen — Login & Sign Up</title>
+
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <!-- FALLING CHERRY BLOSSOM PETALS -->
+  <div class="petals">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+  </div>
+
+  <!-- TOP HEADER -->
+  <div class="header">
+    <a href="index.html" class="logo">KAIRYU</a>
+    <a href="index.html" class="home-btn">← Back to Home</a>
+  </div>
+
+  <!-- MAIN AREA -->
+  <div class="page-area">
+    <div class="card" id="authCard">
+
+      <!-- LEFT: GENERATED RAMEN ARTWORK -->
+      <div class="image-side">
+        <span class="live-badge">OPEN DAILY · 12PM – 11PM</span>
+        <img src="images/kairyu-login-art.jpg" alt="KAIRYU Ramen Bar">
+        <div class="image-caption">
+          <h2>KAIRYU RAMEN</h2>
+          <p>Brooklyn Noodle Bar · Freshly Hand-Cut Daily</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: LOGIN & SIGN UP FORMS -->
+      <div class="form-side">
+
+        <!-- SWITCH BUTTONS -->
+        <div class="tabs">
+          <button type="button" class="tab-btn active" id="loginTab" onclick="showLogin()">LOGIN</button>
+          <button type="button" class="tab-btn" id="signupTab" onclick="showSignup()">SIGN UP</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm">
+          <h1>Welcome Back 🍜</h1>
+          <p class="subtitle">Login to access your saved custom bowls.</p>
+
+          <label>Email</label>
+          <input type="text" id="loginEmail" placeholder="Enter your email">
+
+          <label>Password</label>
+          <div class="pass-box">
+            <input type="password" id="loginPassword" placeholder="Enter your password">
+            <button type="button" class="show-btn" onclick="togglePass('loginPassword', this)">SHOW</button>
+          </div>
+
+          <button type="submit" class="submit-btn">LOGIN</button>
+        </form>
+
+        <!-- SIGN UP FORM (hidden at start) -->
+        <form id="signupForm" style="display: none;">
+          <h1>Create Account</h1>
+          <p class="subtitle">Join KAIRYU in one simple step.</p>
+
+          <label>Full Name</label>
+          <input type="text" id="signupName" placeholder="Enter your name">
+
+          <label>Email</label>
+          <input type="text" id="signupEmail" placeholder="Enter your email">
+
+          <label>Password</label>
+          <div class="pass-box">
+            <input type="password" id="signupPassword" placeholder="Minimum 6 characters" onkeyup="checkStrength()">
+            <button type="button" class="show-btn" onclick="togglePass('signupPassword', this)">SHOW</button>
+          </div>
+
+          <!-- LIVE PASSWORD STRENGTH METER -->
+          <div class="strength-bg">
+            <div id="strengthBar"></div>
+          </div>
+          <p id="strengthText"></p>
+
+          <label>Confirm Password</label>
+          <input type="password" id="signupConfirm" placeholder="Re-enter password">
+
+          <button type="submit" class="submit-btn">SIGN UP</button>
+        </form>
+
+        <!-- MESSAGE AREA -->
+        <p id="message"></p>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SIMPLE BEGINNER JAVASCRIPT -->
+  <script src="login.js"></script>
+
+</body>
+</html>
