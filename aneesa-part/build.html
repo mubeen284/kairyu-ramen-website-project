@@ -19,6 +19,7 @@
         <span class="brand-jp">海龍ラーメン</span>
       </div>
       <div class="hours-box">
+        <a href="../login.html" id="loginLink" class="login-circle" title="Login / Sign Up">👤</a>
         <strong>OPEN DAILY</strong>
         <span>12:00 — 23:00</span>
         <small>BROOKLYN · #404NYC</small>
@@ -26,14 +27,14 @@
     </div>
 
     <nav class="header-nav">
-  <a href="../index.html#menu">MENU<small>お品書き</small></a>
-  <a href="build.html" class="active-tab">BUILD<small>一杯</small></a>
-  <a href="../index.html#story">STORY<small>物語</small></a>
-  <a href="../index.html#visit">VISIT<small>来店</small></a>
-  <button class="reserve-btn" onclick="location.href='../index.html'">
-    RESERVE<small>予約</small>
-  </button>
-</nav>
+      <a href="../index.html#menu">MENU<small>お品書き</small></a>
+      <a href="build.html" class="active-tab">BUILD<small>一杯</small></a>
+      <a href="../index.html#story">STORY<small>物語</small></a>
+      <a href="../index.html#visit">VISIT<small>来店</small></a>
+      <button class="reserve-btn" onclick="location.href='../index.html'">
+        RESERVE<small>予約</small>
+      </button>
+    </nav>
   </header>
 
   <!-- MAIN RAMEN BUILDER -->
@@ -170,5 +171,15 @@
   </main>
 
   <script src="build-aneesa.js"></script>
+  <script>
+    let savedName = localStorage.getItem("userName");
+    let circle = document.getElementById("loginLink");
+    if (savedName && circle) {
+      circle.innerText = savedName.charAt(0).toUpperCase();
+      circle.title = "Hi, " + savedName + " (Click to switch account)";
+      circle.classList.add("logged-in");
+    }
+  </script>
+
 </body>
 </html>
