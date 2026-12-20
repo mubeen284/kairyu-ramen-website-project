@@ -62,7 +62,7 @@ function submitBowlOrder() {
     state: window.bowlState,
     total: document.getElementById('receipt-total')?.textContent || '$12'
   }));
-  window.location.href = 'index.html#visit';
+  window.location.href = '../index.html#visit';
 }
 
 function updatePage() {
