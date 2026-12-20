@@ -14,7 +14,7 @@ An interactive front-end website prototype for **KAIRYU Ramen**, built with **HT
 - **Login / Sign Up (`login.html`):** Tabbed Login/Signup forms, falling cherry blossom petals, live password strength meter, show/hide password toggle, error shake animation, and `localStorage` demo login state.
 - **Bowl Builder (`build.html`):** Swimming Koi pond animation, 6 broth selectors, clickable topping boards, steam effect, live paper receipt ticket, undo/reset, and preset support.
 - **Menu Categories & Modals:** Filterable signature menu, story cards, Brooklyn map, and reservation/order confirmation modals.
-Menu Categories, Story & Modals (styles-mubashra.css, app-mubashra.js):    Sticky bilingual navigation bar, 6 dynamically rendered signature ramen bowls with dotted orbs and IntersectionObserver scroll motion, brand story cards, Williamsburg "Visit Us" section, and accessible reservation/order modals with demo validation.
+Menu Categories, Story & Modals (mubashra-section.html):    Sticky bilingual navigation bar, 6 dynamically rendered signature ramen bowls with dotted orbs and IntersectionObserver scroll motion, brand story cards, Williamsburg "Visit Us" section, and accessible reservation/order modals with demo validation.
 ## Project Structure
 ```text
 kairyu-ramen-project/
