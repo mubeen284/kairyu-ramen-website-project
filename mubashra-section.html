@@ -1,4 +1,75 @@
-     <!-- MENU  -->
+    <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KAIRYU Ramen | Mubashra</title>
+
+    <link rel="stylesheet" href="styles-mubashra.css">
+
+    <!-- Small safety fixes (they do not change your CSS file) -->
+    <style>
+        :root {
+            --mb-paper: #F5F1E6;
+            --mb-cream: #FAF7F0;
+            --mb-ink: #132030;
+            --mb-red: #D93829;
+            --mb-blue: #1D4E89;
+            --mb-gold: #F4D35E;
+            --mb-muted: #657080;
+            --mb-serif: Georgia, "Times New Roman", serif;
+            --mb-sans: Arial, Helvetica, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 62px;
+        }
+
+        .mb-menu-section {
+            overflow-x: clip;
+        }
+
+        .mb-builder-section {
+            padding: 60px clamp(18px, 4vw, 58px);
+            background: #1D4E89;
+            color: #FAF7F0;
+            text-align: center;
+        }
+
+        .mb-builder-section h2 {
+            margin: 0 0 12px;
+            font-family: Arial, sans-serif;
+            font-size: clamp(30px, 5vw, 56px);
+        }
+
+        .mb-builder-section p {
+            margin: 0 auto 24px;
+            max-width: 520px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mb-preview-note">KAIRYU Ramen · University Project Demo</div>
+
+    <nav class="mb-preview-nav" aria-label="Main navigation">
+        <a class="mb-nav-logo" href="#top" aria-label="Kairyu home"><img src="assets/logo.png" alt="Kairyu logo"></a>
+        <a class="mb-nav-brand" href="#top">KAIRYU</a>
+        <a class="mb-nav-link" href="#menu">MENU<small>料理</small></a>
+        <a class="mb-nav-link" href="#builder">+ BUILD<small>一杯</small></a>
+        <a class="mb-nav-link" href="#story">STORY<small>物語</small></a>
+        <a class="mb-nav-link" href="#visit">VISIT<small>来店</small></a>
+        <a class="mb-nav-reserve" href="#reserve" data-open-modal="reserveModal">RESERVE<small>予約</small></a>
+    </nav>
+
+    <main id="top">
+
+        <!-- MENU (the six dishes are built by app-mubashra.js) -->
         <section class="mb-menu-section" id="menu">
             <div class="mb-menu-masthead">
                 <div class="mb-menu-side">KAIRYU RAMEN<span>BROOKLYN · NEW YORK</span></div>
@@ -9,7 +80,17 @@
             </div>
             <div id="signatureMenuList"></div>
         </section>
-         <!-- STORY -->
+
+        <!-- BUILDER (put your bowl builder inside this section; keep id="builder") -->
+        <section class="mb-builder-section" id="builder">
+            <h2>Build your bowl</h2>
+            <p>Pick a signature bowl above, or build your own. Your choice appears in the order summary.</p>
+            <button type="button" class="mb-customize-btn" data-open-modal="orderModal">
+                <span>Order This Bowl</span><span aria-hidden="true">↗</span>
+            </button>
+        </section>
+
+        <!-- STORY -->
         <section class="mb-story-section" id="story">
             <div class="mb-quote-block">
                 <p class="mb-quote-kicker">KAIRYU · 七転び八起き</p>
@@ -42,7 +123,8 @@
                 </article>
             </div>
         </section>
-          <!-- VISIT US -->
+
+        <!-- VISIT US -->
         <section class="mb-visit-section" id="visit">
             <div class="mb-visit-top">
                 <div>
@@ -76,7 +158,10 @@
                 </figure>
             </div>
         </section>
-<!-- RESERVE MODAL -->
+
+    </main>
+
+    <!-- RESERVE MODAL -->
     <div class="mb-modal" id="reserveModal" hidden aria-hidden="true">
         <div class="mb-modal-panel" role="dialog" aria-modal="true" aria-labelledby="reserveTitle">
             <button class="mb-modal-close" type="button" data-modal-close aria-label="Close">×</button>
@@ -171,3 +256,10 @@
     </div>
 
     <div class="mb-toast" id="mbToast" role="status" aria-live="polite"></div>
+
+    <!-- YOUR JavaScript file -->
+    <script src="app-mubashra.js"></script>
+
+</body>
+
+</html>
