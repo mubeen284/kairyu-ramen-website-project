@@ -1,15 +1,14 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>KAIRYU Ramen | Mubashra</title>
+    <title>KAIRYU Ramen | Menu, Story &amp; Visit</title>
 
     <link rel="stylesheet" href="styles-mubeen.css">
     <link rel="stylesheet" href="styles-mubashra.css">
 
-    <!-- Small safety fixes (they do not change your CSS file) -->
     <style>
         :root {
             --mb-paper: #F5F1E6;
@@ -25,7 +24,7 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 62px;
+            scroll-padding-top: 110px;
         }
 
         .mb-menu-section {
@@ -55,33 +54,36 @@
 </head>
 
 <body>
-<!-- TOP HEADER (Exact copy from index.html) -->
-  <header class="kairyu-header">
-    <div class="header-top">
-      <div class="logo-box">
-        <img src="../images/logo.png" alt="KAIRYU Logo">
-      </div>
-      <div class="title-box">
-        <span class="brand-en">KAIRYU</span>
-        <span class="brand-jp">海龍ラーメン</span>
-      </div>
-      <div class="hours-box">
-        <a href="../login.html" id="loginLink" class="login-circle" title="Login / Sign Up">👤</a>
-        <strong>OPEN DAILY</strong>
-        <span>12:00 — 23:00</span>
-        <small>BROOKLYN · #404NYC</small>
-      </div>
-    <div class="mb-preview-note">KAIRYU Ramen · University Project Demo</div>
+    <!-- TOP HEADER (Integrated with index.html, login.html & aneesa-part/build.html) -->
+    <header class="kairyu-header">
+        <div class="header-top">
+            <a href="index.html" class="logo-box" aria-label="KAIRYU Home">
+                <img src="images/logo.png" alt="KAIRYU Logo">
+            </a>
+            <div class="title-box">
+                <span class="brand-en">KAIRYU</span>
+                <span class="brand-jp">海龍ラーメン</span>
+            </div>
+            <div class="hours-box">
+                <div class="hours-text">
+                    <strong>OPEN DAILY</strong>
+                    <span>12:00 — 23:00</span>
+                    <small>BROOKLYN · #404NYC</small>
+                </div>
+                <a href="login.html" id="loginLink" class="login-circle" title="Login / Sign Up">👤</a>
+            </div>
+        </div>
 
-    <nav class="mb-preview-nav" aria-label="Main navigation">
-        <a class="mb-nav-logo" href="#top" aria-label="Kairyu home"><img src="assets/logo.png" alt="Kairyu logo"></a>
-        <a class="mb-nav-brand" href="#top">KAIRYU</a>
-        <a class="mb-nav-link" href="#menu">MENU<small>料理</small></a>
-        <a class="mb-nav-link" href="#builder">+ BUILD<small>一杯</small></a>
-        <a class="mb-nav-link" href="#story">STORY<small>物語</small></a>
-        <a class="mb-nav-link" href="#visit">VISIT<small>来店</small></a>
-        <a class="mb-nav-reserve" href="#reserve" data-open-modal="reserveModal">RESERVE<small>予約</small></a>
-    </nav>
+        <nav class="header-nav" aria-label="Main navigation">
+            <a href="#menu">MENU<small>お品書き</small></a>
+            <a href="aneesa-part/build.html">BUILD<small>一杯</small></a>
+            <a href="#story">STORY<small>物語</small></a>
+            <a href="#visit">VISIT<small>来店</small></a>
+            <button class="reserve-btn" type="button" data-open-modal="reserveModal" onclick="if(window.openModal) openModal('reserveModal')">
+                RESERVE<small>予約</small>
+            </button>
+        </nav>
+    </header>
 
     <main id="top">
 
@@ -97,13 +99,13 @@
             <div id="signatureMenuList"></div>
         </section>
 
-        <!-- BUILDER (put your bowl builder inside this section; keep id="builder") -->
+        <!-- BUILDER CTA (links directly to Aneesa's aneesa-part/build.html) -->
         <section class="mb-builder-section" id="builder">
             <h2>Build your bowl</h2>
-            <p>Pick a signature bowl above, or build your own. Your choice appears in the order summary.</p>
-            <button type="button" class="mb-customize-btn" data-open-modal="orderModal">
-                <span>Order This Bowl</span><span aria-hidden="true">↗</span>
-            </button>
+            <p>Pick a signature bowl above, or customize your own broth and toppings in our interactive builder.</p>
+            <a href="aneesa-part/build.html" class="mb-customize-btn" style="text-decoration:none; display:inline-flex; align-items:center; gap:8px;">
+                <span>Open Bowl Builder</span><span aria-hidden="true">↗</span>
+            </a>
         </section>
 
         <!-- STORY -->
@@ -273,8 +275,19 @@
 
     <div class="mb-toast" id="mbToast" role="status" aria-live="polite"></div>
 
-    <!-- YOUR JavaScript file -->
+    <!-- Mubashra's JavaScript file -->
     <script src="app-mubashra.js"></script>
+
+    <!-- Show logged-in user initial on the circle button -->
+    <script>
+        let savedName = localStorage.getItem("userName");
+        let circle = document.getElementById("loginLink");
+        if (savedName && circle) {
+            circle.innerText = savedName.charAt(0).toUpperCase();
+            circle.title = "Hi, " + savedName + " (Click to switch account)";
+            circle.classList.add("logged-in");
+        }
+    </script>
 
 </body>
 
