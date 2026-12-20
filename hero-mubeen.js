@@ -1,6 +1,4 @@
-// =========================================
 // 1. PREMADE SNOWFALL (particles.js)
-// =========================================
 particlesJS("particles-js", {
   particles: {
     number: { value: 65 },
@@ -18,9 +16,8 @@ particlesJS("particles-js", {
 });
 
 
-// =========================================
 // 2. DRAG-ONLY WOODEN TABLE ROTATION
-// =========================================
+
 const woodTable = document.getElementById("woodTable");
 const dishes = document.querySelectorAll(".dish-item");
 
